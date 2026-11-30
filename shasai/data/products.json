@@ -1,0 +1,1087 @@
+[
+ {
+  "sku": "SH-BED-001",
+  "slug": "sh-bed-001",
+  "name": "Bedding Design 01",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-001.jpg"
+  ],
+  "source_file": "01_Beddings/01_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-002",
+  "slug": "sh-bed-002",
+  "name": "Bedding Design 02",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-002.jpg"
+  ],
+  "source_file": "01_Beddings/02_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-003",
+  "slug": "sh-bed-003",
+  "name": "Bedding Design 03",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-003.jpg"
+  ],
+  "source_file": "01_Beddings/03_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-004",
+  "slug": "sh-bed-004",
+  "name": "Bedding Design 04",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-004.jpg"
+  ],
+  "source_file": "01_Beddings/04_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-005",
+  "slug": "sh-bed-005",
+  "name": "Bedding Design 05",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-005.jpg"
+  ],
+  "source_file": "01_Beddings/05_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-006",
+  "slug": "sh-bed-006",
+  "name": "Bedding Design 06",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-006.jpg"
+  ],
+  "source_file": "01_Beddings/06_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-007",
+  "slug": "sh-bed-007",
+  "name": "Bedding Design 07",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-007.jpg"
+  ],
+  "source_file": "01_Beddings/07_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-008",
+  "slug": "sh-bed-008",
+  "name": "Bedding Design 08",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-008.jpg"
+  ],
+  "source_file": "01_Beddings/08_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-009",
+  "slug": "sh-bed-009",
+  "name": "Bedding Design 09",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-009.jpg"
+  ],
+  "source_file": "01_Beddings/09_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-010",
+  "slug": "sh-bed-010",
+  "name": "Bedding Design 10",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-010.jpg"
+  ],
+  "source_file": "01_Beddings/11_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-011",
+  "slug": "sh-bed-011",
+  "name": "Bedding Design 11",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-011.jpg"
+  ],
+  "source_file": "01_Beddings/13_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-012",
+  "slug": "sh-bed-012",
+  "name": "Bedding Design 12",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-012.jpg"
+  ],
+  "source_file": "01_Beddings/14_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-013",
+  "slug": "sh-bed-013",
+  "name": "Bedding Design 13",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-013.jpg"
+  ],
+  "source_file": "01_Beddings/15_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-014",
+  "slug": "sh-bed-014",
+  "name": "Bedding Design 14",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-014.jpg"
+  ],
+  "source_file": "01_Beddings/16_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-015",
+  "slug": "sh-bed-015",
+  "name": "Bedding Design 15",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-015.jpg"
+  ],
+  "source_file": "01_Beddings/17_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-016",
+  "slug": "sh-bed-016",
+  "name": "Bedding Design 16",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-016.jpg"
+  ],
+  "source_file": "01_Beddings/18_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-017",
+  "slug": "sh-bed-017",
+  "name": "Bedding Design 17",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-017.jpg"
+  ],
+  "source_file": "01_Beddings/19_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-018",
+  "slug": "sh-bed-018",
+  "name": "Bedding Design 18",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-018.jpg"
+  ],
+  "source_file": "01_Beddings/20_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-019",
+  "slug": "sh-bed-019",
+  "name": "Bedding Design 19",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-019.jpg"
+  ],
+  "source_file": "01_Beddings/21_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-020",
+  "slug": "sh-bed-020",
+  "name": "Bedding Design 20",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-020.jpg"
+  ],
+  "source_file": "01_Beddings/22_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-021",
+  "slug": "sh-bed-021",
+  "name": "Bedding Design 21",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-021.jpg"
+  ],
+  "source_file": "01_Beddings/23_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-022",
+  "slug": "sh-bed-022",
+  "name": "Bedding Design 22",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-022.jpg"
+  ],
+  "source_file": "01_Beddings/24_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-023",
+  "slug": "sh-bed-023",
+  "name": "Bedding Design 23",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-023.jpg"
+  ],
+  "source_file": "01_Beddings/25_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-024",
+  "slug": "sh-bed-024",
+  "name": "Bedding Design 24",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-024.jpg"
+  ],
+  "source_file": "01_Beddings/26_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-025",
+  "slug": "sh-bed-025",
+  "name": "Bedding Design 25",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-025.jpg"
+  ],
+  "source_file": "01_Beddings/27_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-026",
+  "slug": "sh-bed-026",
+  "name": "Bedding Design 26",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-026.jpg"
+  ],
+  "source_file": "01_Beddings/28_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-027",
+  "slug": "sh-bed-027",
+  "name": "Bedding Design 27",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-027.jpg"
+  ],
+  "source_file": "01_Beddings/29_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-028",
+  "slug": "sh-bed-028",
+  "name": "Bedding Design 28",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-028.jpg"
+  ],
+  "source_file": "01_Beddings/30_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-029",
+  "slug": "sh-bed-029",
+  "name": "Bedding Design 29",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-029.jpg"
+  ],
+  "source_file": "01_Beddings/31_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-030",
+  "slug": "sh-bed-030",
+  "name": "Bedding Design 30",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-030.jpg"
+  ],
+  "source_file": "01_Beddings/32_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-031",
+  "slug": "sh-bed-031",
+  "name": "Bedding Design 31",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-031.jpg"
+  ],
+  "source_file": "01_Beddings/33_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-032",
+  "slug": "sh-bed-032",
+  "name": "Bedding Design 32",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-032.jpg"
+  ],
+  "source_file": "01_Beddings/34_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-033",
+  "slug": "sh-bed-033",
+  "name": "Bedding Design 33",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-033.jpg"
+  ],
+  "source_file": "01_Beddings/35_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-034",
+  "slug": "sh-bed-034",
+  "name": "Bedding Design 34",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-034.jpg"
+  ],
+  "source_file": "01_Beddings/36_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-035",
+  "slug": "sh-bed-035",
+  "name": "Bedding Design 35",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-035.jpg"
+  ],
+  "source_file": "01_Beddings/37_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-036",
+  "slug": "sh-bed-036",
+  "name": "Bedding Design 36",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-036.jpg"
+  ],
+  "source_file": "01_Beddings/38_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-037",
+  "slug": "sh-bed-037",
+  "name": "Bedding Design 37",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-037.jpg"
+  ],
+  "source_file": "01_Beddings/39_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-038",
+  "slug": "sh-bed-038",
+  "name": "Bedding Design 38",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-038.jpg"
+  ],
+  "source_file": "01_Beddings/40_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-039",
+  "slug": "sh-bed-039",
+  "name": "Bedding Design 39",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-039.jpg"
+  ],
+  "source_file": "01_Beddings/41_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-BED-040",
+  "slug": "sh-bed-040",
+  "name": "Bedding Design 40",
+  "category": "bedding",
+  "price": 5999,
+  "compare_at_price": 7500,
+  "images": [
+   "/images/products/sh-bed-040.jpg"
+  ],
+  "source_file": "01_Beddings/43_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-NW-001",
+  "slug": "sh-nw-001",
+  "name": "Women's Nightwear Design 01",
+  "category": "nightwear",
+  "price": 1999,
+  "compare_at_price": 2500,
+  "images": [
+   "/images/products/sh-nw-001.jpg"
+  ],
+  "source_file": "02_Womens_Nightwear/01_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-NW-002",
+  "slug": "sh-nw-002",
+  "name": "Women's Nightwear Design 02",
+  "category": "nightwear",
+  "price": 1999,
+  "compare_at_price": 2500,
+  "images": [
+   "/images/products/sh-nw-002.jpg"
+  ],
+  "source_file": "02_Womens_Nightwear/02_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-NW-003",
+  "slug": "sh-nw-003",
+  "name": "Women's Nightwear Design 03",
+  "category": "nightwear",
+  "price": 1999,
+  "compare_at_price": 2500,
+  "images": [
+   "/images/products/sh-nw-003.jpg"
+  ],
+  "source_file": "02_Womens_Nightwear/03_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-NW-004",
+  "slug": "sh-nw-004",
+  "name": "Women's Nightwear Design 04",
+  "category": "nightwear",
+  "price": 1999,
+  "compare_at_price": 2500,
+  "images": [
+   "/images/products/sh-nw-004.jpg"
+  ],
+  "source_file": "02_Womens_Nightwear/04_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-NW-005",
+  "slug": "sh-nw-005",
+  "name": "Women's Nightwear Design 05",
+  "category": "nightwear",
+  "price": 1999,
+  "compare_at_price": 2500,
+  "images": [
+   "/images/products/sh-nw-005.jpg"
+  ],
+  "source_file": "02_Womens_Nightwear/05_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-HOD-001",
+  "slug": "sh-hod-001",
+  "name": "Men's Hoodie Design 01",
+  "category": "hoodies",
+  "price": 2599,
+  "compare_at_price": 3300,
+  "images": [
+   "/images/products/sh-hod-001.jpg"
+  ],
+  "source_file": "04_Mens_Hoodies_and_Sweatshirts/01_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-HOD-002",
+  "slug": "sh-hod-002",
+  "name": "Men's Hoodie Design 02",
+  "category": "hoodies",
+  "price": 2599,
+  "compare_at_price": 3300,
+  "images": [
+   "/images/products/sh-hod-002.jpg"
+  ],
+  "source_file": "04_Mens_Hoodies_and_Sweatshirts/02_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied",
+   "Looks like a near-duplicate of photo 01 (different file) - confirm it is a separate product."
+  ]
+ },
+ {
+  "sku": "SH-SWT-001",
+  "slug": "sh-swt-001",
+  "name": "Men's Sweatshirt Design 01",
+  "category": "sweatshirts",
+  "price": 1599,
+  "compare_at_price": 2000,
+  "images": [
+   "/images/products/sh-swt-001.jpg"
+  ],
+  "source_file": "04_Mens_Hoodies_and_Sweatshirts/03_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied",
+   "Photo shows a T-shirt, not a sweatshirt - confirm category."
+  ]
+ },
+ {
+  "sku": "SH-SWT-002",
+  "slug": "sh-swt-002",
+  "name": "Men's Sweatshirt Design 02",
+  "category": "sweatshirts",
+  "price": 1599,
+  "compare_at_price": 2000,
+  "images": [
+   "/images/products/sh-swt-002.jpg"
+  ],
+  "source_file": "04_Mens_Hoodies_and_Sweatshirts/04_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-SWT-003",
+  "slug": "sh-swt-003",
+  "name": "Men's Sweatshirt Design 03",
+  "category": "sweatshirts",
+  "price": 1599,
+  "compare_at_price": 2000,
+  "images": [
+   "/images/products/sh-swt-003.jpg"
+  ],
+  "source_file": "04_Mens_Hoodies_and_Sweatshirts/05_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-SWT-004",
+  "slug": "sh-swt-004",
+  "name": "Men's Sweatshirt Design 04",
+  "category": "sweatshirts",
+  "price": 1599,
+  "compare_at_price": 2000,
+  "images": [
+   "/images/products/sh-swt-004.jpg"
+  ],
+  "source_file": "04_Mens_Hoodies_and_Sweatshirts/06_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-TRK-001",
+  "slug": "sh-trk-001",
+  "name": "Men's Tracksuit Design 01",
+  "category": "tracksuits",
+  "price": 3999,
+  "compare_at_price": 5000,
+  "images": [
+   "/images/products/sh-trk-001.jpg"
+  ],
+  "source_file": "05_Mens_Tracksuits/01_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-TRK-002",
+  "slug": "sh-trk-002",
+  "name": "Men's Tracksuit Design 02",
+  "category": "tracksuits",
+  "price": 3999,
+  "compare_at_price": 5000,
+  "images": [
+   "/images/products/sh-trk-002.jpg"
+  ],
+  "source_file": "05_Mens_Tracksuits/02_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-TRK-003",
+  "slug": "sh-trk-003",
+  "name": "Men's Tracksuit Design 03",
+  "category": "tracksuits",
+  "price": 3999,
+  "compare_at_price": 5000,
+  "images": [
+   "/images/products/sh-trk-003.jpg"
+  ],
+  "source_file": "05_Mens_Tracksuits/03_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-TRK-004",
+  "slug": "sh-trk-004",
+  "name": "Men's Tracksuit Design 04",
+  "category": "tracksuits",
+  "price": 3999,
+  "compare_at_price": 5000,
+  "images": [
+   "/images/products/sh-trk-004.jpg"
+  ],
+  "source_file": "05_Mens_Tracksuits/04_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-TRK-005",
+  "slug": "sh-trk-005",
+  "name": "Men's Tracksuit Design 05",
+  "category": "tracksuits",
+  "price": 3999,
+  "compare_at_price": 5000,
+  "images": [
+   "/images/products/sh-trk-005.jpg"
+  ],
+  "source_file": "05_Mens_Tracksuits/05_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ },
+ {
+  "sku": "SH-TRK-006",
+  "slug": "sh-trk-006",
+  "name": "Men's Tracksuit Design 06",
+  "category": "tracksuits",
+  "price": 3999,
+  "compare_at_price": 5000,
+  "images": [
+   "/images/products/sh-trk-006.jpg"
+  ],
+  "source_file": "05_Mens_Tracksuits/06_source.jpeg",
+  "sizes": [],
+  "colours": [],
+  "needs_review": [
+   "Name is a placeholder - rename in admin",
+   "SKU is generated - replace with real SKU",
+   "Sizes and colours not supplied"
+  ]
+ }
+]
