@@ -1,3 +1,4 @@
+// Redeploy marker: apply current transactional email environment configuration.
 // Server-side checkout. The browser sends ONLY product ids/skus, quantities, size/colour and customer details.
 // Prices, names and stock come from the database. Duplicate submits are blocked by idempotency_key; basic rate limit by IP hash.
 const crypto = require("crypto");
