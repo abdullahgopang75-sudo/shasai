@@ -10,5 +10,5 @@ exports.handler = async () => {
       price: p.price, compare_at_price: p.compare_at_price, sizes: p.sizes, colours: p.colours, featured: p.featured,
       in_stock: !p.track_inventory || p.stock_qty > 0, images: (p.product_images || []).sort((a, b) => a.sort_order - b.sort_order).map(i => i.url) }));
     return { ...json(200, { categories, products: out }), headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } };
-  } catch (e) { console.error("products error", { status: e.status, message: e.message, code: e.data?.code, details: e.data?.details, hint: e.data?.hint }); return json(500, { error: "failed_to_load" }); }
+  } catch (e) { console.error("products error", { status: e.status, message: e.message, code: e.data?.code, details: e.data?.details, hint: e.data?.hint }); return json(500, { error: "failed_to_load", diagnostic: { status: e.status || null, code: e.data?.code || null, message: e.data?.message || e.message || "Unknown database error", details: e.data?.details || null, hint: e.data?.hint || null } }); }
 };
