@@ -44,6 +44,49 @@ exports.handler = async (event) => {
     await sb("/rest/v1/order_items", { method: "POST", body: lines.map(l => ({ ...l, order_id: order.id })) });
     await sb("/rest/v1/order_events", { method: "POST", body: { order_id: order.id, event: "Order placed - awaiting payment", actor: "customer" } });
     for (const [sku, q] of Object.entries(need)) { const p = bySku[sku]; if (p.track_inventory) await sb(`/rest/v1/products?id=eq.${p.id}`, { method: "PATCH", body: { stock_qty: Math.max(0, p.stock_qty - q) } }); }
-    return json(200, { reference, total: subtotal, lines: lines.map(l => ({ name: l.name, sku: l.sku, quantity: l.quantity, unit_price: l.unit_price, size: l.size, colour: l.colour })), whatsapp: WHATSAPP });
+    // Send an owner email alert after the order is safely saved. Notification failure
+    // must never turn a successful order into a failed checkout.
+    let emailNotification = "not_configured";
+    const resendKey = process.env.RESEND_API_KEY;
+    const alertEmail = process.env.ORDER_ALERT_EMAIL || "abdullahgopang75@gmail.com";
+    const fromEmail = process.env.RESEND_FROM;
+    if (resendKey && fromEmail) {
+      try {
+        const itemText = lines.map(l => `- ${l.name} (${l.sku}) x${l.quantity} — PKR ${(l.unit_price * l.quantity).toLocaleString("en-PK")}${l.size ? `, size ${l.size}` : ""}${l.colour ? `, colour ${l.colour}` : ""}`).join("\\n");
+        const message = [
+          `New SHASAI order: ${reference}`,
+          `Total: PKR ${subtotal.toLocaleString("en-PK")}`,
+          `Customer: ${c.name}`,
+          `Phone: ${c.phone}`,
+          `WhatsApp: ${c.whatsapp}`,
+          `Address: ${c.address}, ${c.city}`,
+          `Instructions: ${c.instructions || "None"}`,
+          "",
+          "Items:",
+          itemText
+        ].join("\\n");
+        const mail = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            from: fromEmail,
+            to: [alertEmail],
+            subject: `New SHASAI order — ${reference}`,
+            text: message
+          })
+        });
+        if (!mail.ok) {
+          const detail = await mail.text();
+          console.error("order email notification failed", { status: mail.status, detail: detail.slice(0, 500) });
+          emailNotification = "failed";
+        } else {
+          emailNotification = "sent";
+        }
+      } catch (mailError) {
+        console.error("order email notification error", mailError.message);
+        emailNotification = "failed";
+      }
+    }
+    return json(200, { reference, total: subtotal, lines: lines.map(l => ({ name: l.name, sku: l.sku, quantity: l.quantity, unit_price: l.unit_price, size: l.size, colour: l.colour })), whatsapp: WHATSAPP, emailNotification });
   } catch (e) { console.error("checkout error", { status: e.status, message: e.message, code: e.data?.code, details: e.data?.details, hint: e.data?.hint }); return json(500, { error: "checkout_failed" }); }
 };
