@@ -45,5 +45,5 @@ exports.handler = async (event) => {
     await sb("/rest/v1/order_events", { method: "POST", body: { order_id: order.id, event: "Order placed - awaiting payment", actor: "customer" } });
     for (const [sku, q] of Object.entries(need)) { const p = bySku[sku]; if (p.track_inventory) await sb(`/rest/v1/products?id=eq.${p.id}`, { method: "PATCH", body: { stock_qty: Math.max(0, p.stock_qty - q) } }); }
     return json(200, { reference, total: subtotal, lines: lines.map(l => ({ name: l.name, sku: l.sku, quantity: l.quantity, unit_price: l.unit_price, size: l.size, colour: l.colour })), whatsapp: WHATSAPP });
-  } catch (e) { console.error("checkout error", e.message); return json(500, { error: "checkout_failed" }); }
+  } catch (e) { console.error("checkout error", { status: e.status, message: e.message, code: e.data?.code, details: e.data?.details, hint: e.data?.hint }); return json(500, { error: "checkout_failed" }); }
 };
