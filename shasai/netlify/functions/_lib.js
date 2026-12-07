@@ -17,8 +17,10 @@ async function requireAdmin(event) {
   const r = await fetch(`${URL_}/auth/v1/user`, { headers: { apikey: SERVICE, Authorization: `Bearer ${token}` } });
   if (!r.ok) return null;
   const user = await r.json();
-  const rows = await sb(`/rest/v1/admins?user_id=eq.${user.id}&select=user_id`);
-  return rows.length ? user : null;
+  // Hard allowlist: only this verified account may access any admin action.
+  if (String(user.email || "").toLowerCase() !== "labdu4419@gmail.com") return null;
+  if (!user.email_confirmed_at) return null;
+  return user;
 }
 const log = (actor, action, entity, entity_id, detail) => sb("/rest/v1/activity_log", { method: "POST", body: { actor, action, entity, entity_id, detail } }).catch(() => {});
 module.exports = { json, sb, configured, ipHash, requireAdmin, log };
