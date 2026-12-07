@@ -4,5 +4,20 @@
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.stats .box b{display:block;font:600 28px "Cormorant Garamond"}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1;min-width:140px}.tbl td,.tbl th{font-size:13.5px}.tbl img{width:44px;height:55px;object-fit:cover}
 .imgs{display:flex;gap:8px;flex-wrap:wrap}.imgs div{position:relative}.imgs img{width:80px;height:100px;object-fit:cover}.imgs button{position:absolute;top:2px;right:2px}
-.pill{padding:2px 8px;border-radius:99px;background:var(--beige);font-size:12px}small.rv{color:var(--red)}</style></head><body>
+.pill{padding:2px 8px;border-radius:99px;background:var(--beige);font-size:12px}small.rv{color:var(--red)}</style>
+<style>
+#root{width:min(100% - 40px,1240px);margin:0 auto;padding-bottom:48px}
+#root .tabs{display:flex;gap:7px;margin:18px 0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+#root .tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fffaf4;color:var(--ink);padding:10px 16px;border-radius:999px;white-space:nowrap}
+#root .tabs button.on{background:var(--ink);color:#fff}
+#root .row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+#root .row>*{flex:1 1 180px;min-width:0}
+#root .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+#root .tbl{min-width:680px}
+#root .f .row{margin:0}
+#root input[type=file]{padding:12px;background:var(--ivory);border:1px dashed var(--sand);border-radius:5px}
+#root .imgs{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+#root .imgs img{width:84px;height:100px;object-fit:cover;border-radius:4px}
+@media(max-width:600px){#root{width:calc(100% - 28px)}#root .tabs{margin:12px -2px 18px}#root .row>*{flex-basis:100%}#root .box{padding:16px}#root .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#root .stats .box b{font-size:24px}}
+</style></head><body>
 <div class="wrap" id="root"></div><div id="toast" class="toast"></div><script src="/admin.js"></script></body></html>
