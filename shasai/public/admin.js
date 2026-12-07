@@ -60,7 +60,7 @@ async function products() {
     <div class="row"><button class="btn">Save product</button>${p.id ? `<button type="button" class="btn ghost" id="del">Delete</button>` : ""}</div>
     ${p.id ? `<h4>Images</h4><div class="imgs">${p.product_images.sort((a, b) => a.sort_order - b.sort_order).map(i => `<div><img src="${esc(i.url)}" alt=""><button type="button" class="btn sm" data-di="${i.id}">✕</button></div>`).join("")}</div><label>Upload image (JPG/PNG/WebP, max 4 MB)<input type="file" id="up" accept="image/jpeg,image/png,image/webp"></label>` : `<div class="note">Save this product first. After saving, open Edit to add one or more product photos.</div>`}</form>`;
     $("#pf").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target), o = Object.fromEntries(f); const pr = { ...p, ...o, track_inventory: !!f.get("track_inventory"), active: !!f.get("active"), featured: !!f.get("featured") };
-      try { await api("saveProduct", { product: pr }); toast("Saved"); products(); } catch (x) { toast(x.message); } };
+      try { const saved = await api("saveProduct", { product: pr }); toast("Saved — add your product photos below."); await products(); const editButton = document.querySelector(`[data-e="${saved.id}"]`); if (editButton) editButton.click(); } catch (x) { toast(x.message); } };
     if (p.id) {
       $("#del").onclick = async () => { if (!confirm("Delete this product?")) return; try { const r = await api("deleteProduct", { id: p.id }); toast(r.note || "Deleted"); products(); } catch (x) { toast(x.message); } };
       document.querySelectorAll("[data-di]").forEach(b => b.onclick = async () => { await api("deleteImage", { id: b.dataset.di }); toast("Image removed"); products(); });
