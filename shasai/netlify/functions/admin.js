@@ -33,17 +33,35 @@ exports.handler = async (event) => {
       }
       case "listProducts": return json(200, await sb("/rest/v1/products?select=*,product_images(id,url,sort_order)&order=created_at"));
       case "saveProduct": {
-        const p = b.product || {}, row = { name: String(p.name || "").slice(0, 150), sku: String(p.sku || "").slice(0, 40), category_slug: p.category_slug, description: String(p.description || "").slice(0, 4000),
+        const p = b.product || {};
+        const row = { name: String(p.name || "").trim().slice(0, 150), sku: String(p.sku || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 40), category_slug: String(p.category_slug || "").trim(), description: String(p.description || "").slice(0, 4000),
           price: int(p.price), compare_at_price: p.compare_at_price === "" || p.compare_at_price == null ? null : int(p.compare_at_price), sizes: arr(p.sizes), colours: arr(p.colours),
           track_inventory: !!p.track_inventory, stock_qty: int(p.stock_qty) ?? 0, active: p.active !== false, featured: !!p.featured, updated_at: new Date().toISOString() };
-        if (!row.name || !row.sku || row.price == null || !row.category_slug) return json(400, { error: "name_sku_price_category_required" });
-        if (row.compare_at_price != null && row.compare_at_price < row.price) return json(400, { error: "compare_at_below_price" });
-        row.slug = String(p.slug || row.sku).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        if (!row.name) return json(400, { error: "product_name_required", message: "Enter a product name." });
+        if (!row.sku) return json(400, { error: "product_sku_required", message: "Enter a unique SKU." });
+        if (row.price == null) return json(400, { error: "valid_price_required", message: "Enter a valid whole-number price in rupees." });
+        if (!row.category_slug) return json(400, { error: "product_category_required", message: "Choose a product category." });
+        if (row.compare_at_price != null && row.compare_at_price < row.price) return json(400, { error: "compare_at_below_price", message: "Compare-at price cannot be lower than the selling price." });
+        const category = await sb(`/rest/v1/categories?slug=eq.${encodeURIComponent(row.category_slug)}&select=slug&limit=1`);
+        if (!category.length) return json(400, { error: "invalid_product_category", message: "That category no longer exists. Refresh the Products tab and choose a valid category." });
+        if (!p.id) {
+          const duplicate = await sb(`/rest/v1/products?sku=eq.${encodeURIComponent(row.sku)}&select=id&limit=1`);
+          if (duplicate.length) return json(409, { error: "duplicate_sku", message: `SKU ${row.sku} is already in use. Choose a different SKU or edit the existing product.` });
+        }
+        row.slug = p.slug || `${row.name}-${row.sku}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         if (p.needs_review) row.needs_review = arr(p.needs_review);
-        let res;
-        if (p.id) res = await sb(`/rest/v1/products?id=eq.${p.id}`, { method: "PATCH", body: row }); else res = await sb("/rest/v1/products", { method: "POST", body: row });
-        await log(who, p.id ? "product.update" : "product.create", "product", res[0].id, row);
-        return json(200, res[0]);
+        try {
+          const res = p.id
+            ? await sb(`/rest/v1/products?id=eq.${p.id}`, { method: "PATCH", body: row })
+            : await sb("/rest/v1/products", { method: "POST", body: row });
+          if (!res || !res[0]) return json(500, { error: "product_save_empty_response", message: "The database did not return the saved product. Refresh and try again." });
+          await log(who, p.id ? "product.update" : "product.create", "product", res[0].id, row);
+          return json(200, res[0]);
+        } catch (e) {
+          if (e.data?.code === "23505") return json(409, { error: "duplicate_product_value", message: "That SKU or product URL is already in use. Change the SKU and try again." });
+          if (e.data?.code === "23503") return json(400, { error: "invalid_product_category", message: "The selected category is invalid. Refresh the Products tab and choose a valid category." });
+          throw e;
+        }
       }
       case "deleteProduct": {
         const used = await sb(`/rest/v1/order_items?product_id=eq.${b.id}&select=id&limit=1`);
