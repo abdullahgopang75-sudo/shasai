@@ -21,6 +21,20 @@ exports.handler = async (event) => {
   try {
     switch (b.action) {
       case "whoami": return json(200, { email: who });
+      case "aiAssistant": {
+        const prompt = String(b.prompt || "").trim().slice(0, 2500);
+        if (!prompt) return json(400, { error: "message_required" });
+        if (!process.env.GEMINI_API_KEY) return json(503, { error: "ai_not_configured", message: "Add GEMINI_API_KEY from Google AI Studio to Netlify environment variables." });
+        const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: "You are SHASAI Store Assistant. Help the store owner operate their Pakistani online shop. Explain tasks in plain simple language. You can advise on products, descriptions, categories, pricing presentation, orders, stock, and store operations. You cannot directly change the database or publish changes; tell the owner which admin tab to use. Do not invent order or sales data. Keep replies concise and actionable." }] }, contents: [{ role: "user", parts: [{ text: prompt }] }] })
+        });
+        const payload = await response.json();
+        if (!response.ok) return json(502, { error: "ai_provider_error", message: payload.error?.message || "Google AI request failed." });
+        const answer = payload.candidates?.[0]?.content?.parts?.map(x => x.text || "").join("\n").trim();
+        return json(200, { answer: answer || "I could not generate a response. Please try again." });
+      }
       case "stats": {
         const [orders, products] = await Promise.all([sb("/rest/v1/orders?select=total,payment_status,fulfilment_status"), sb("/rest/v1/products?select=id,active")]);
         const verified = orders.filter(o => o.payment_status === "verified");
