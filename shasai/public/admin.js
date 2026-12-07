@@ -7,7 +7,7 @@ let cfg, session = JSON.parse(sessionStorage.getItem("shasai_admin") || "null"),
 async function api(action, data = {}) {
   const r = await fetch("/api/admin", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + session.access_token }, body: JSON.stringify({ action, ...data }) });
   if (r.status === 401) { session = null; sessionStorage.removeItem("shasai_admin"); init(); throw new Error("Session expired - sign in again"); }
-  const d = await r.json(); if (!r.ok) throw new Error(d.error || "Request failed"); return d;
+  const d = await r.json(); if (!r.ok) throw new Error(d.message || d.error || "Request failed"); return d;
 }
 async function login(email, password) {
   if (String(email).trim().toLowerCase() !== "labdu4419@gmail.com") throw new Error("Only labdu4419@gmail.com is authorized.");
@@ -45,19 +45,69 @@ async function orders(filter = {}) {
 }
 async function products() {
   const list = await api("listProducts");
-  $("#pane").innerHTML = `<div class="row"><input id="ps" placeholder="Filter by name or SKU"><button class="btn sm" id="pn">+ New product</button></div><div style="overflow:auto"><table class="tbl" id="pt"></table></div><div id="pe"></div>`;
+  $("#pane").innerHTML = `<div class="row"><input id="ps" placeholder="Filter by name or SKU"><button class="btn sm" id="pn" type="button">+ New product</button><button class="btn sm ghost" id="pb" type="button">Import products + photos</button></div><div id="bulkpanel"></div><div style="overflow:auto"><table class="tbl" id="pt"></table></div><div id="pe"></div>`;
   const draw = () => { const q = $("#ps").value.toLowerCase(); $("#pt").innerHTML = `<tr><th></th><th>Name / SKU</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr>` + list.filter(p => (p.name + p.sku).toLowerCase().includes(q)).map(p => `<tr><td><img src="${esc((p.product_images.sort((a, b) => a.sort_order - b.sort_order)[0] || {}).url || "")}" alt=""></td><td>${esc(p.name)}<br><small>${esc(p.sku)}</small>${p.needs_review?.length ? `<br><small class="rv">${p.needs_review.length} to review</small>` : ""}</td><td>${esc(p.category_slug)}</td><td>${rs(p.price)}<br><small><s>${p.compare_at_price ? rs(p.compare_at_price) : ""}</s></small></td><td>${p.active ? "Active" : "Hidden"}</td><td><button class="btn sm ghost" data-e="${p.id}">Edit</button></td></tr>`).join(""); document.querySelectorAll("[data-e]").forEach(b => b.onclick = () => edit(list.find(x => x.id === b.dataset.e))); };
-  $("#ps").oninput = draw; $("#pn").onclick = () => edit({ active: true, price: "", category_slug: cats.find(c => !c.coming_soon)?.slug, product_images: [] }); draw();
+  $("#ps").oninput = draw;
+  $("#pn").onclick = () => edit({ active: true, price: "", sku: "SH-NEW-" + Date.now().toString().slice(-6), category_slug: cats.find(c => !c.coming_soon)?.slug, product_images: [] });
+  $("#pb").onclick = showBulkImport;
+  draw();
+  function showBulkImport() {
+    $("#bulkpanel").innerHTML = `<div class="box" style="margin:12px 0"><h3>Bulk import products</h3><p>Choose the SHASAI CSV and all matching product photos. The filename in the CSV must match each photo filename.</p><label>Product CSV<input id="bulkcsv" type="file" accept=".csv,text/csv" required></label><label>Product photos<input id="bulkphotos" type="file" accept="image/jpeg,image/png,image/webp" multiple required></label><p><button class="btn sm" type="button" id="bulkgo">Import products</button></p><div id="bulkstatus" aria-live="polite"></div></div>`;
+    $("#bulkgo").onclick = async () => {
+      const csvFile = $("#bulkcsv").files[0], photos = [...($("#bulkphotos").files || [])];
+      if (!csvFile || !photos.length) return toast("Choose the CSV and product photos first.");
+      const rows = parseCsv(await csvFile.text());
+      if (!rows.length) return toast("The CSV has no product rows.");
+      const byName = new Map(photos.map(file => [file.name.toLowerCase(), file]));
+      const status = $("#bulkstatus"), btn = $("#bulkgo"); btn.disabled = true;
+      let added = 0, failed = 0;
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i], photo = byName.get(String(r.image_filename || "").trim().toLowerCase());
+        status.textContent = `Importing ${i + 1} of ${rows.length}: ${r.name || "product"}…`;
+        try {
+          const product = await api("saveProduct", { product: {
+            name: r.name, sku: r.sku, category_slug: r.category_slug || "bedding",
+            price: r.price, compare_at_price: r.compare_at_price || null, description: r.description || "",
+            sizes: r.sizes || "", colours: r.colours || "", active: true, track_inventory: false, stock_qty: 0, featured: false
+          }});
+          if (photo) {
+            if (photo.size > 4 * 1024 * 1024) throw new Error(`${photo.name} is over 4 MB`);
+            const data = await new Promise((resolve, reject) => { const fr = new FileReader(); fr.onload = () => resolve(fr.result.split(",")[1]); fr.onerror = () => reject(new Error("Could not read " + photo.name)); fr.readAsDataURL(photo); });
+            await api("uploadImage", { product_id: product.id, data });
+          }
+          added++;
+        } catch (err) { failed++; status.textContent = `Imported ${added}; failed ${failed}. Latest: ${r.sku}: ${err.message}`; }
+      }
+      toast(`Import finished: ${added} added, ${failed} failed`);
+      status.textContent = `Finished. ${added} products added; ${failed} failed. Refresh the product list to review them.`;
+      btn.disabled = false; await products();
+    };
+  }
+  function parseCsv(text) {
+    const lines = []; let row = [], cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '"' && quoted && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') quoted = !quoted;
+      else if (ch === "," && !quoted) { row.push(cell); cell = ""; }
+      else if ((ch === "\\n" || ch === "\\r") && !quoted) { if (ch === "\\r" && text[i + 1] === "\\n") i++; row.push(cell); if (row.some(v => v.trim())) lines.push(row); row = []; cell = ""; }
+      else cell += ch;
+    }
+    row.push(cell); if (row.some(v => v.trim())) lines.push(row);
+    if (lines.length < 2) return [];
+    const headers = lines.shift().map(h => h.trim().toLowerCase());
+    return lines.map(values => Object.fromEntries(headers.map((h, i) => [h, (values[i] || "").trim()])));
+  }
   function edit(p) {
     const cat = (s) => cats.find(c => c.slug === s) || {};
     $("#pe").innerHTML = `<form id="pf" class="f box" style="margin-top:18px"><h3>${p.id ? "Edit" : "New"} product</h3>
     ${p.needs_review?.length ? `<div class="note">To review: ${p.needs_review.map(esc).join(" · ")}</div>` : ""}
-    <div class="row"><label>Name<input name="name" required value="${esc(p.name)}"></label><label>SKU<input name="sku" required value="${esc(p.sku)}"></label></div>
+    <div class="row"><label>Name<input name="name" required value="${esc(p.name)}"></label><label>SKU<input name="sku" required value="${esc(p.sku)}" placeholder="e.g. SH-BED-041"></label></div>
     <div class="row"><label>Category<select name="category_slug">${cats.map(c => `<option value="${c.slug}" ${c.slug === p.category_slug ? "selected" : ""}>${esc(c.name)}${c.coming_soon ? " (coming soon)" : ""}</option>`).join("")}</select></label><label>Price (Rs.)<input name="price" type="number" min="0" required value="${esc(p.price)}"></label><label>Compare-at (Rs.)<input name="compare_at_price" type="number" min="0" value="${esc(p.compare_at_price ?? "")}"></label></div>
     <label>Description<textarea name="description" rows="3">${esc(p.description)}</textarea></label>
     <div class="row"><label>Sizes (comma separated)<input name="sizes" value="${esc((p.sizes || []).join(", "))}"></label><label>Colours (comma separated)<input name="colours" value="${esc((p.colours || []).join(", "))}"></label></div>
     <div class="row"><label><input type="checkbox" name="track_inventory" ${p.track_inventory ? "checked" : ""} style="width:auto"> Track inventory</label><label>Stock qty<input name="stock_qty" type="number" min="0" value="${esc(p.stock_qty ?? 0)}"></label><label><input type="checkbox" name="active" ${p.active !== false ? "checked" : ""} style="width:auto"> Active (visible)</label><label><input type="checkbox" name="featured" ${p.featured ? "checked" : ""} style="width:auto"> Featured</label></div>
-    <div class="row"><button class="btn">Save product</button>${p.id ? `<button type="button" class="btn ghost" id="del">Delete</button>` : ""}</div>
+    <div id="producterror" class="err" role="alert" style="margin:8px 0"></div><div class="row"><button class="btn">Save product</button>${p.id ? `<button type="button" class="btn ghost" id="del">Delete</button>` : ""}</div>
     ${p.id ? `<h4>Images</h4><div class="imgs">${p.product_images.sort((a, b) => a.sort_order - b.sort_order).map(i => `<div><img src="${esc(i.url)}" alt=""><button type="button" class="btn sm" data-di="${i.id}">✕</button></div>`).join("")}</div><label>Add product photo (JPG/PNG/WebP, max 4 MB)<input type="file" id="up" accept="image/jpeg,image/png,image/webp"></label>` : `<h4>Product photo</h4><label>Add photo now (optional — JPG/PNG/WebP, max 4 MB)<input type="file" id="newup" accept="image/jpeg,image/png,image/webp"></label><small>Your photo will upload automatically when you save this new product.</small>`}</form>`;
     $("#pf").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target), o = Object.fromEntries(f); const pr = { ...p, ...o, track_inventory: !!f.get("track_inventory"), active: !!f.get("active"), featured: !!f.get("featured") };
       try { const photo = $("#newup")?.files?.[0]; if (photo && photo.size > 4 * 1024 * 1024) throw new Error("Photo is over 4 MB"); const saved = await api("saveProduct", { product: pr }); if (photo) { const data = await new Promise((resolve, reject) => { const fr = new FileReader(); fr.onload = () => resolve(fr.result.split(",")[1]); fr.onerror = () => reject(new Error("Could not read photo")); fr.readAsDataURL(photo); }); await api("uploadImage", { product_id: saved.id, data }); toast("Product saved and photo uploaded!"); } else { toast("Product saved."); } await products(); const editButton = document.querySelector(`[data-e="${saved.id}"]`); if (editButton) editButton.click(); } catch (x) { toast(x.message); } };
