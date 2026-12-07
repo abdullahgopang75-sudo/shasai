@@ -90,7 +90,7 @@ async function products() {
       if (ch === '"' && quoted && text[i + 1] === '"') { cell += '"'; i++; }
       else if (ch === '"') quoted = !quoted;
       else if (ch === "," && !quoted) { row.push(cell); cell = ""; }
-      else if ((ch === "\\n" || ch === "\\r") && !quoted) { if (ch === "\\r" && text[i + 1] === "\\n") i++; row.push(cell); if (row.some(v => v.trim())) lines.push(row); row = []; cell = ""; }
+      else if ((ch === "\n" || ch === "\r") && !quoted) { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cell); if (row.some(v => v.trim())) lines.push(row); row = []; cell = ""; }
       else cell += ch;
     }
     row.push(cell); if (row.some(v => v.trim())) lines.push(row);
