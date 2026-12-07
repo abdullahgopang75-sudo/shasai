@@ -10,6 +10,7 @@ async function api(action, data = {}) {
   const d = await r.json(); if (!r.ok) throw new Error(d.error || "Request failed"); return d;
 }
 async function login(email, password) {
+  if (String(email).trim().toLowerCase() !== "labdu4419@gmail.com") throw new Error("Only labdu4419@gmail.com is authorized.");
   const r = await fetch(`${cfg.supabaseUrl}/auth/v1/token?grant_type=password`, { method: "POST", headers: { apikey: cfg.anonKey, "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
   if (!r.ok) throw new Error("Wrong email or password"); session = await r.json(); sessionStorage.setItem("shasai_admin", JSON.stringify({ access_token: session.access_token }));
   try { await api("whoami"); } catch { sessionStorage.removeItem("shasai_admin"); session = null; throw new Error("This account is not an admin"); }
@@ -17,16 +18,16 @@ async function login(email, password) {
 async function init() {
   cfg = await (await fetch("/api/config")).json();
   if (!cfg.supabaseUrl) return root.innerHTML = `<h1>Admin</h1><p class="err">Backend not configured: set SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY in Netlify.</p>`;
-  if (!session) return root.innerHTML = `<form id="lg" class="f box" style="max-width:380px;margin:80px auto"><div class="logo">SHASAI</div><h3>Admin sign in</h3><label>Email<input name="e" type="email" required autocomplete="username"></label><label>Password<input name="p" type="password" required autocomplete="current-password"></label><div class="err" id="le"></div><button class="btn">Sign in</button></form>`,
+  if (!session) return root.innerHTML = `<form id="lg" class="f box" style="max-width:380px;margin:80px auto"><div class="logo">SHASAI</div><h3>Admin sign in</h3><label>Authorized email<input name="e" type="email" value="labdu4419@gmail.com" readonly autocomplete="username"></label><label>Password<input name="p" type="password" required autocomplete="current-password"></label><div class="err" id="le"></div><button class="btn">Sign in</button></form>`,
     $("#lg").onsubmit = async (e) => { e.preventDefault(); try { await login(e.target.e.value, e.target.p.value); init(); } catch (x) { $("#le").textContent = x.message; } };
   cats = await api("listCategories"); shell();
 }
 function shell() {
   root.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0"><div class="logo">SHASAI <small style="font:13px Inter;letter-spacing:0">Admin</small></div><button class="btn sm ghost" id="out">Sign out</button></div>
-  <div class="tabs">${["dashboard", "orders", "products", "categories", "activity"].map(t => `<button data-t="${t}" class="${t === tab ? "on" : ""}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div><div id="pane"></div>`;
+  <div class="tabs">${["dashboard", "orders", "products", "categories", "activity", "assistant"].map(t => `<button data-t="${t}" class="${t === tab ? "on" : ""}">${t[0].toUpperCase() + t.slice(1)}</button>`).join("")}</div><div id="pane"></div>`;
   root.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; shell(); });
   $("#out").onclick = () => { sessionStorage.removeItem("shasai_admin"); session = null; init(); };
-  ({ dashboard, orders, products, categories, activity }[tab])().catch(e => toast(e.message));
+  ({ dashboard, orders, products, categories, activity, assistant }[tab])().catch(e => toast(e.message));
 }
 async function dashboard() { const s = await api("stats"); $("#pane").innerHTML = `<div class="stats">${[["Orders", s.orders], ["Awaiting payment", s.awaiting_payment], ["Paid, to fulfil", s.to_fulfil], ["Verified revenue", rs(s.verified_revenue)], ["Products", `${s.active_products} / ${s.products}`]].map(([k, v]) => `<div class="box"><b>${v}</b>${k}</div>`).join("")}</div>`; }
 const PAY = ["awaiting_payment", "screenshot_received", "verified", "rejected", "refunded"], FUL = ["new", "confirmed", "packed", "shipped", "delivered", "cancelled"];
@@ -78,5 +79,12 @@ async function categories() {
   $("#na").onclick = async () => { try { await api("saveCategory", { category: { slug: $("#ns").value, name: $("#nn").value, coming_soon: true } }); cats = await api("listCategories"); categories(); } catch (x) { toast(x.message); } };
 }
 async function activity() { const a = await api("activity"); $("#pane").innerHTML = `<table class="tbl"><tr><th>When</th><th>Who</th><th>Action</th><th>Entity</th></tr>${a.map(x => `<tr><td>${new Date(x.created_at).toLocaleString()}</td><td>${esc(x.actor)}</td><td>${esc(x.action)}</td><td>${esc(x.entity)} ${esc(x.entity_id)}</td></tr>`).join("")}</table>`; }
+async function assistant() {
+  $("#pane").innerHTML = '<div class="box" style="max-width:850px"><h2>SHASAI AI Assistant</h2><p>Ask for help with products, descriptions, categories, orders, stock or running your store. It explains what to do; changes are made by you in the relevant admin tab.</p><div id="chatlog" aria-live="polite" style="min-height:180px;max-height:420px;overflow:auto;padding:12px;background:var(--beige);margin:14px 0;border-radius:4px"><p>Hi! I\'m your SHASAI store assistant. What would you like help with?</p></div><form id="askai" class="row"><input id="aiprompt" placeholder="Ask something about your store…" maxlength="2500" required><button class="btn sm">Ask AI</button></form><small id="aistatus"></small></div>';
+  const logbox=$("#chatlog"), form=$("#askai"), field=$("#aiprompt"), status=$("#aistatus");
+  form.onsubmit=async e=>{e.preventDefault();const prompt=field.value.trim();if(!prompt)return;const user=document.createElement("p");user.textContent="You: "+prompt;logbox.append(user);field.value="";status.textContent="Thinking…";form.querySelector("button").disabled=true;
+    try{const r=await api("aiAssistant",{prompt});const reply=document.createElement("p");reply.textContent="SHASAI AI: "+r.answer;logbox.append(reply);status.textContent="";}catch(x){status.textContent=x.message.includes("ai_not_configured")?"AI is not connected yet. Add the Google AI Studio API key in Netlify as GEMINI_API_KEY.":x.message;}finally{form.querySelector("button").disabled=false;logbox.scrollTop=logbox.scrollHeight;}
+  };
+}
 init();
 })();
